@@ -1,7 +1,6 @@
 import { AppProvider, useApp } from './context/AppContext'
 import { FileProvider } from './context/FileContext'
 import { AppSidebar } from './components/Sidebar'
-import { SidebarProvider, SidebarInset } from './components/ui/sidebar'
 import { ClaudeMd } from './sections/ClaudeMd'
 import { Settings } from './sections/Settings'
 import { Commands } from './sections/Commands'
@@ -41,14 +40,12 @@ function SectionContent(): React.JSX.Element {
 
 function AppContent(): React.JSX.Element {
   return (
-    <SidebarProvider>
+    <div className="flex h-screen">
       <AppSidebar />
-      <SidebarInset className="h-screen overflow-hidden">
-        <div className="h-full overflow-auto">
-          <SectionContent />
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+      <main className="flex-1 min-w-0 overflow-auto">
+        <SectionContent />
+      </main>
+    </div>
   )
 }
 

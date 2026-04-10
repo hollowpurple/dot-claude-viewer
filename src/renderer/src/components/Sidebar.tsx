@@ -12,16 +12,7 @@ import {
 } from 'lucide-react'
 import { useApp, type Section } from '../context/AppContext'
 import { useFileCache } from '../context/FileContext'
-import {
-  Sidebar as ShadcnSidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from './ui/sidebar'
+import { cn } from '../lib/utils'
 
 const navItems: { id: Section; label: string; icon: React.ElementType }[] = [
   { id: 'claude-md', label: 'CLAUDE.md', icon: FileText },
@@ -49,8 +40,8 @@ export function AppSidebar(): React.JSX.Element {
   }
 
   return (
-    <ShadcnSidebar>
-      <SidebarHeader className="p-4 border-b border-border">
+    <aside className="w-[220px] shrink-0 border-r border-border bg-sidebar text-sidebar-foreground flex flex-col h-full">
+      <div className="p-4 border-b border-border">
         <div className="flex items-center justify-between">
           <h1 className="text-sm font-semibold tracking-tight">dot-claude viewer</h1>
           <button
@@ -62,26 +53,27 @@ export function AppSidebar(): React.JSX.Element {
           </button>
         </div>
         <p className="text-xs text-muted-foreground truncate mt-1">{state.basePath}</p>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.id}>
-                  <SidebarMenuButton
-                    isActive={state.activeSection === item.id}
-                    onClick={() => dispatch({ type: 'SET_SECTION', section: item.id })}
-                  >
-                    <item.icon className="h-4 w-4" />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-    </ShadcnSidebar>
+      </div>
+      <nav className="flex-1 overflow-y-auto p-2">
+        <ul className="space-y-1">
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <button
+                onClick={() => dispatch({ type: 'SET_SECTION', section: item.id })}
+                className={cn(
+                  'w-full text-left text-sm px-3 py-2 rounded-md flex items-center gap-2',
+                  'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+                  state.activeSection === item.id &&
+                    'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                )}
+              >
+                <item.icon className="h-4 w-4" />
+                <span>{item.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
   )
 }
