@@ -1,8 +1,19 @@
-import { ElectronAPI } from '@electron-toolkit/preload'
+interface DirEntry {
+  name: string
+  type: 'file' | 'directory'
+  size: number
+  modified: string
+}
 
-declare global {
-  interface Window {
-    electron: ElectronAPI
-    api: unknown
-  }
+interface ClaudeApi {
+  readFile: (relativePath: string) => Promise<string>
+  readDir: (relativePath: string) => Promise<DirEntry[]>
+  readJson: (relativePath: string) => Promise<unknown>
+  exists: (relativePath: string) => Promise<boolean>
+  openDirectory: () => Promise<string | null>
+  setBaseDir: (dir: string) => void
+}
+
+interface Window {
+  api: ClaudeApi
 }
