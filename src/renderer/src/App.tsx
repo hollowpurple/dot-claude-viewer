@@ -2,17 +2,25 @@ import { AppProvider, useApp } from './context/AppContext'
 import { FileProvider } from './context/FileContext'
 import { AppSidebar } from './components/Sidebar'
 import { SidebarProvider, SidebarInset } from './components/ui/sidebar'
+import { ClaudeMd } from './sections/ClaudeMd'
 
-function AppContent(): React.JSX.Element {
+function SectionContent(): React.JSX.Element {
   const { state } = useApp()
 
+  switch (state.activeSection) {
+    case 'claude-md':
+      return <ClaudeMd />
+    default:
+      return <p className="text-muted-foreground p-4">Section: {state.activeSection}</p>
+  }
+}
+
+function AppContent(): React.JSX.Element {
   return (
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <div className="flex-1 p-6 overflow-auto">
-          <p className="text-muted-foreground">Active section: {state.activeSection}</p>
-        </div>
+        <SectionContent />
       </SidebarInset>
     </SidebarProvider>
   )
