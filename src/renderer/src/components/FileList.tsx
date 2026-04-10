@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { ScrollArea } from './ui/scroll-area'
 import { cn } from '../lib/utils'
 
 interface FileListProps {
@@ -54,25 +53,26 @@ export function FileList({
   }
 
   return (
-    <div className="flex h-full">
-      <ScrollArea className="w-[200px] border-r border-border shrink-0">
+    <div className="flex h-full min-h-0">
+      <div className="w-[220px] border-r border-border shrink-0 overflow-y-auto">
         <div className="p-2">
           {files.map((file) => (
             <button
               key={file.name}
               onClick={() => handleSelect(file.name)}
               className={cn(
-                'w-full text-left text-sm px-3 py-2 rounded-md truncate',
+                'w-full text-left text-sm px-3 py-2 rounded-md truncate block',
                 'hover:bg-accent hover:text-accent-foreground',
                 selectedFile === file.name && 'bg-accent text-accent-foreground'
               )}
+              title={file.name}
             >
               {file.name}
             </button>
           ))}
         </div>
-      </ScrollArea>
-      <ScrollArea className="flex-1">
+      </div>
+      <div className="flex-1 overflow-y-auto">
         <div className="p-4">
           {selectedFile ? (
             renderContent(content, selectedFile)
@@ -80,7 +80,7 @@ export function FileList({
             <p className="text-muted-foreground">Select a file to view</p>
           )}
         </div>
-      </ScrollArea>
+      </div>
     </div>
   )
 }

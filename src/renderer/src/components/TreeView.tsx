@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { ChevronRight, ChevronDown, Folder, File } from 'lucide-react'
-import { ScrollArea } from './ui/scroll-area'
 import { cn } from '../lib/utils'
 
 interface TreeNodeData {
@@ -123,8 +122,8 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
   if (tree.length === 0) return <p className="text-muted-foreground p-4">No files found.</p>
 
   return (
-    <div className="flex h-full">
-      <ScrollArea className="w-[240px] border-r border-border shrink-0">
+    <div className="flex h-full min-h-0">
+      <div className="w-[240px] border-r border-border shrink-0 overflow-y-auto">
         <div className="p-2">
           {tree.map((node) => (
             <TreeNode
@@ -136,8 +135,8 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
             />
           ))}
         </div>
-      </ScrollArea>
-      <ScrollArea className="flex-1">
+      </div>
+      <div className="flex-1 overflow-y-auto">
         <div className="p-4">
           {selectedPath ? (
             renderContent(content, selectedPath)
@@ -145,7 +144,7 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
             <p className="text-muted-foreground">Select a file to view</p>
           )}
         </div>
-      </ScrollArea>
+      </div>
     </div>
   )
 }

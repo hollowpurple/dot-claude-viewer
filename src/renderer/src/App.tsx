@@ -43,8 +43,10 @@ function AppContent(): React.JSX.Element {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset>
-        <SectionContent />
+      <SidebarInset className="h-screen overflow-hidden">
+        <div className="h-full overflow-auto">
+          <SectionContent />
+        </div>
       </SidebarInset>
     </SidebarProvider>
   )
