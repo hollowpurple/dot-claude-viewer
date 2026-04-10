@@ -3,6 +3,10 @@ import { FileProvider } from './context/FileContext'
 import { AppSidebar } from './components/Sidebar'
 import { SidebarProvider, SidebarInset } from './components/ui/sidebar'
 import { ClaudeMd } from './sections/ClaudeMd'
+import { Settings } from './sections/Settings'
+import { Commands } from './sections/Commands'
+import { OutputStyles } from './sections/OutputStyles'
+import { Plans } from './sections/Plans'
 
 function SectionContent(): React.JSX.Element {
   const { state } = useApp()
@@ -10,6 +14,14 @@ function SectionContent(): React.JSX.Element {
   switch (state.activeSection) {
     case 'claude-md':
       return <ClaudeMd />
+    case 'settings':
+      return <Settings />
+    case 'commands':
+      return <Commands />
+    case 'output-styles':
+      return <OutputStyles />
+    case 'plans':
+      return <Plans />
     default:
       return <p className="text-muted-foreground p-4">Section: {state.activeSection}</p>
   }
