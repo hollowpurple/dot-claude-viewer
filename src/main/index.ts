@@ -9,8 +9,9 @@ let baseDir = path.join(os.homedir(), '.claude')
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
-    width: 900,
-    height: 670,
+    width: 1200,
+    height: 800,
+    title: 'dot-claude viewer',
     show: false,
     autoHideMenuBar: true,
     webPreferences: {
