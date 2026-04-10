@@ -7,6 +7,7 @@ import { Settings } from './sections/Settings'
 import { Commands } from './sections/Commands'
 import { OutputStyles } from './sections/OutputStyles'
 import { Plans } from './sections/Plans'
+import { Skills } from './sections/Skills'
 
 function SectionContent(): React.JSX.Element {
   const { state } = useApp()
@@ -22,6 +23,8 @@ function SectionContent(): React.JSX.Element {
       return <OutputStyles />
     case 'plans':
       return <Plans />
+    case 'skills':
+      return <Skills />
     default:
       return <p className="text-muted-foreground p-4">Section: {state.activeSection}</p>
   }
