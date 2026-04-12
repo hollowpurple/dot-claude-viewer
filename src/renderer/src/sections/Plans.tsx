@@ -6,6 +6,8 @@ export function Plans(): React.JSX.Element {
     <FileList
       dirPath="plans"
       filterExtension=".md"
+      sortBy="modified"
+      showTimestamp
       renderContent={(content) => <MarkdownViewer content={content} />}
     />
   )
