@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Dark rounded square -->
+  <rect width="1024" height="1024" rx="228" ry="228" fill="#1c1c1e"/>
+
+  <!-- Eye outline -->
+  <path d="M 200 480 Q 512 260 824 480 Q 512 700 200 480 Z" fill="none" stroke="#e0e0e0" stroke-width="36" stroke-linejoin="round"/>
+
+  <!-- Iris -->
+  <circle cx="512" cy="480" r="110" fill="#e0e0e0"/>
+
+  <!-- Pupil -->
+  <circle cx="512" cy="480" r="48" fill="#1c1c1e"/>
+
+  <!-- Two small dots below — the "dot" in dot-viewer -->
+  <circle cx="448" cy="700" r="16" fill="#e0e0e0"/>
+  <circle cx="576" cy="700" r="16" fill="#e0e0e0"/>
+</svg>
