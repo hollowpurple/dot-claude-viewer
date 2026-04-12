@@ -1,21 +1,10 @@
-import { FolderCog, Eye } from 'lucide-react'
+import { Eye } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { useFileCache } from '../context/FileContext'
 import { SECTION_META, NAV_GROUPS } from '../lib/section-meta'
 import { cn } from '../lib/utils'
 
 export function AppSidebar(): React.JSX.Element {
   const { state, dispatch } = useApp()
-  const { dispatch: fileDispatch } = useFileCache()
-
-  const handleChangeDir = async (): Promise<void> => {
-    const dir = await window.api.openDirectory()
-    if (dir) {
-      dispatch({ type: 'SET_BASE_PATH', path: dir })
-      window.api.setBaseDir(dir)
-      fileDispatch({ type: 'CLEAR_CACHE' })
-    }
-  }
 
   return (
     <aside className="w-[232px] shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground flex flex-col h-full">
@@ -27,25 +16,13 @@ export function AppSidebar(): React.JSX.Element {
           </div>
           <div>
             <h1 className="text-sm font-semibold tracking-tight leading-none">
-              dot-claude
+              dot-viewer
             </h1>
             <p className="text-[10px] text-muted-foreground tracking-widest uppercase mt-0.5">
-              viewer
+              .claude &amp; .ai
             </p>
           </div>
         </div>
-      </div>
-
-      {/* Directory indicator */}
-      <div className="mx-3 mb-3">
-        <button
-          onClick={handleChangeDir}
-          className="w-full flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground px-2.5 py-2 rounded-md border border-border/60 hover:border-border hover:bg-accent/50 transition-all duration-150"
-          title="Change directory"
-        >
-          <FolderCog className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate font-mono text-[11px]">{state.basePath}</span>
-        </button>
       </div>
 
       {/* Navigation groups */}

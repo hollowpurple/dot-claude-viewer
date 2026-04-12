@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { ipcMain, dialog, BrowserWindow } from 'electron'
+import { ipcMain } from 'electron'
 
 export interface DirEntry {
   name: string
@@ -55,7 +55,8 @@ export async function exists(baseDir: string, relativePath: string): Promise<boo
   }
 }
 
-export function registerIpcHandlers(getBaseDir: () => string): void {
+export function registerIpcHandlers(getBaseDir: () => string, getAiDir: () => string): void {
+  // .claude directory handlers
   ipcMain.handle('fs:read-file', async (_event, relativePath: string) => {
     return readFile(getBaseDir(), relativePath)
   })
@@ -72,14 +73,17 @@ export function registerIpcHandlers(getBaseDir: () => string): void {
     return exists(getBaseDir(), relativePath)
   })
 
-  ipcMain.handle('dialog:open-directory', async () => {
-    const window = BrowserWindow.getFocusedWindow()
-    if (!window) return null
-    const result = await dialog.showOpenDialog(window, {
-      properties: ['openDirectory'],
-      title: 'Select .claude directory'
-    })
-    if (result.canceled) return null
-    return result.filePaths[0]
+  // .ai directory handlers
+  ipcMain.handle('ai:read-file', async (_event, relativePath: string) => {
+    return readFile(getAiDir(), relativePath)
   })
+
+  ipcMain.handle('ai:read-dir', async (_event, relativePath: string) => {
+    return readDir(getAiDir(), relativePath)
+  })
+
+  ipcMain.handle('ai:exists', async (_event, relativePath: string) => {
+    return exists(getAiDir(), relativePath)
+  })
+
 }

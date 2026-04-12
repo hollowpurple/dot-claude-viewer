@@ -1,17 +1,18 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow } from 'electron'
 import { join } from 'path'
 import os from 'node:os'
 import path from 'node:path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { registerIpcHandlers } from './ipc'
 
-let baseDir = path.join(os.homedir(), '.claude')
+const baseDir = path.join(os.homedir(), '.claude')
+const aiDir = path.join(os.homedir(), '.ai')
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
-    title: 'dot-claude viewer',
+    title: 'dot-viewer',
     show: false,
     autoHideMenuBar: true,
     webPreferences: {
@@ -43,11 +44,7 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  registerIpcHandlers(() => baseDir)
-
-  ipcMain.on('app:set-base-dir', (_event, newDir: string) => {
-    baseDir = newDir
-  })
+  registerIpcHandlers(() => baseDir, () => aiDir)
 
   createWindow()
 

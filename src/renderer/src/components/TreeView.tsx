@@ -31,6 +31,8 @@ function TreeNode({ node, depth, selectedPath, onSelect }: TreeNodeProps): React
         )}
         style={{ paddingLeft: `${depth * 14 + 8}px` }}
       >
+        {/* Spacer matching chevron width so file icon aligns with folder icon */}
+        <span className="h-3.5 w-3.5 shrink-0" />
         <File
           className={cn(
             'h-3.5 w-3.5 shrink-0 transition-colors',
@@ -78,19 +80,24 @@ function TreeNode({ node, depth, selectedPath, onSelect }: TreeNodeProps): React
   )
 }
 
+type ReadDirFn = (path: string) => Promise<{ name: string; type: 'file' | 'directory'; size: number; modified: string }[]>
+type ReadFileFn = (path: string) => Promise<string>
+
 interface TreeViewProps {
   basePath: string
   renderContent: (content: string, fileName: string) => React.JSX.Element
+  readDir?: ReadDirFn
+  readFile?: ReadFileFn
 }
 
-async function buildTree(dirPath: string): Promise<TreeNodeData[]> {
-  const entries = await window.api.readDir(dirPath)
+async function buildTree(dirPath: string, readDirFn: ReadDirFn): Promise<TreeNodeData[]> {
+  const entries = await readDirFn(dirPath)
   const nodes: TreeNodeData[] = []
 
   for (const entry of entries) {
     const entryPath = `${dirPath}/${entry.name}`
     if (entry.type === 'directory') {
-      const children = await buildTree(entryPath)
+      const children = await buildTree(entryPath, readDirFn)
       nodes.push({ name: entry.name, type: 'directory', path: entryPath, children })
     } else {
       nodes.push({ name: entry.name, type: 'file', path: entryPath })
@@ -103,7 +110,7 @@ async function buildTree(dirPath: string): Promise<TreeNodeData[]> {
   })
 }
 
-export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.Element {
+export function TreeView({ basePath, renderContent, readDir: readDirProp, readFile: readFileProp }: TreeViewProps): React.JSX.Element {
   const [tree, setTree] = useState<TreeNodeData[]>([])
   const [selectedPath, setSelectedPath] = useState<string | null>(null)
   const [content, setContent] = useState<string>('')
@@ -114,9 +121,12 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
     maxWidth: 480,
   })
 
+  const readDirFn = readDirProp ?? window.api.readDir
+  const readFileFn = readFileProp ?? window.api.readFile
+
   useEffect(() => {
     setLoading(true)
-    buildTree(basePath)
+    buildTree(basePath, readDirFn)
       .then((nodes) => {
         setTree(nodes)
         setLoading(false)
@@ -129,7 +139,7 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
 
   const handleSelect = async (filePath: string): Promise<void> => {
     setSelectedPath(filePath)
-    const fileContent = await window.api.readFile(filePath)
+    const fileContent = await readFileFn(filePath)
     setContent(fileContent)
   }
 

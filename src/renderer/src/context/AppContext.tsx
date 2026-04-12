@@ -6,31 +6,28 @@ export type Section =
   | 'commands'
   | 'skills'
   | 'output-styles'
+  | 'agents'
   | 'plans'
   | 'projects'
   | 'plugins'
   | 'history'
+  | 'review-rules'
+  | 'knowledge-base'
 
 interface AppState {
   activeSection: Section
-  basePath: string
 }
 
-type AppAction =
-  | { type: 'SET_SECTION'; section: Section }
-  | { type: 'SET_BASE_PATH'; path: string }
+type AppAction = { type: 'SET_SECTION'; section: Section }
 
 const initialState: AppState = {
   activeSection: 'claude-md',
-  basePath: '~/.claude',
 }
 
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'SET_SECTION':
       return { ...state, activeSection: action.section }
-    case 'SET_BASE_PATH':
-      return { ...state, basePath: action.path }
     default:
       return state
   }
