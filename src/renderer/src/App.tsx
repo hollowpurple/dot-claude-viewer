@@ -1,16 +1,6 @@
-import {
-  FileText,
-  Settings,
-  Terminal,
-  Sparkles,
-  Palette,
-  Map,
-  FolderOpen,
-  Puzzle,
-  Clock,
-} from 'lucide-react'
-import { AppProvider, useApp, type Section } from './context/AppContext'
+import { AppProvider, useApp } from './context/AppContext'
 import { FileProvider } from './context/FileContext'
+import { SECTION_META } from './lib/section-meta'
 import { AppSidebar } from './components/Sidebar'
 import { ClaudeMd } from './sections/ClaudeMd'
 import { Settings as SettingsSection } from './sections/Settings'
@@ -21,31 +11,6 @@ import { Skills } from './sections/Skills'
 import { Projects } from './sections/Projects'
 import { Plugins } from './sections/Plugins'
 import { History } from './sections/History'
-
-const sectionMeta: Record<Section, { label: string; icon: React.ElementType; description: string }> =
-  {
-    'claude-md': {
-      label: 'CLAUDE.md',
-      icon: FileText,
-      description: 'Global and project instructions',
-    },
-    settings: { label: 'Settings', icon: Settings, description: 'Configuration and preferences' },
-    commands: { label: 'Commands', icon: Terminal, description: 'Custom slash commands' },
-    skills: { label: 'Skills', icon: Sparkles, description: 'Installed skills and capabilities' },
-    'output-styles': {
-      label: 'Output Styles',
-      icon: Palette,
-      description: 'Response formatting styles',
-    },
-    plans: { label: 'Plans', icon: Map, description: 'Implementation plans' },
-    projects: {
-      label: 'Projects',
-      icon: FolderOpen,
-      description: 'Per-project configurations',
-    },
-    plugins: { label: 'Plugins', icon: Puzzle, description: 'Installed plugins' },
-    history: { label: 'History', icon: Clock, description: 'Conversation event log' },
-  }
 
 function SectionContent(): React.JSX.Element {
   const { state } = useApp()
@@ -76,7 +41,7 @@ function SectionContent(): React.JSX.Element {
 
 function SectionHeader(): React.JSX.Element {
   const { state } = useApp()
-  const meta = sectionMeta[state.activeSection]
+  const meta = SECTION_META[state.activeSection]
   const Icon = meta.icon
 
   return (

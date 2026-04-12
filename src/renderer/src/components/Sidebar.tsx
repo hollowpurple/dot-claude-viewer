@@ -1,51 +1,8 @@
-import {
-  FileText,
-  Settings,
-  Terminal,
-  Sparkles,
-  Palette,
-  Map,
-  FolderOpen,
-  Puzzle,
-  Clock,
-  FolderCog,
-  Eye,
-} from 'lucide-react'
-import { useApp, type Section } from '../context/AppContext'
+import { FolderCog, Eye } from 'lucide-react'
+import { useApp } from '../context/AppContext'
 import { useFileCache } from '../context/FileContext'
+import { SECTION_META, NAV_GROUPS } from '../lib/section-meta'
 import { cn } from '../lib/utils'
-
-interface NavGroup {
-  label: string
-  items: { id: Section; label: string; icon: React.ElementType }[]
-}
-
-const navGroups: NavGroup[] = [
-  {
-    label: 'Configuration',
-    items: [
-      { id: 'claude-md', label: 'CLAUDE.md', icon: FileText },
-      { id: 'settings', label: 'Settings', icon: Settings },
-    ],
-  },
-  {
-    label: 'Extensions',
-    items: [
-      { id: 'commands', label: 'Commands', icon: Terminal },
-      { id: 'skills', label: 'Skills', icon: Sparkles },
-      { id: 'output-styles', label: 'Output Styles', icon: Palette },
-      { id: 'plugins', label: 'Plugins', icon: Puzzle },
-    ],
-  },
-  {
-    label: 'Workspace',
-    items: [
-      { id: 'plans', label: 'Plans', icon: Map },
-      { id: 'projects', label: 'Projects', icon: FolderOpen },
-      { id: 'history', label: 'History', icon: Clock },
-    ],
-  },
-]
 
 export function AppSidebar(): React.JSX.Element {
   const { state, dispatch } = useApp()
@@ -93,18 +50,20 @@ export function AppSidebar(): React.JSX.Element {
 
       {/* Navigation groups */}
       <nav className="flex-1 overflow-y-auto px-3 pb-4">
-        {navGroups.map((group, groupIndex) => (
+        {NAV_GROUPS.map((group, groupIndex) => (
           <div key={group.label} className={cn(groupIndex > 0 && 'mt-5')}>
             <p className="text-[10px] font-semibold text-muted-foreground/70 uppercase tracking-widest px-2.5 mb-1.5">
               {group.label}
             </p>
             <ul className="space-y-0.5">
-              {group.items.map((item) => {
-                const isActive = state.activeSection === item.id
+              {group.items.map((sectionId) => {
+                const meta = SECTION_META[sectionId]
+                const isActive = state.activeSection === sectionId
+                const Icon = meta.icon
                 return (
-                  <li key={item.id}>
+                  <li key={sectionId}>
                     <button
-                      onClick={() => dispatch({ type: 'SET_SECTION', section: item.id })}
+                      onClick={() => dispatch({ type: 'SET_SECTION', section: sectionId })}
                       className={cn(
                         'w-full text-left text-[13px] px-2.5 py-1.5 rounded-md flex items-center gap-2.5 transition-all duration-150 relative',
                         'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
@@ -112,13 +71,13 @@ export function AppSidebar(): React.JSX.Element {
                           'bg-sidebar-accent text-sidebar-accent-foreground font-medium sidebar-glow'
                       )}
                     >
-                      <item.icon
+                      <Icon
                         className={cn(
                           'h-4 w-4 shrink-0 transition-colors duration-150',
                           isActive ? 'text-primary' : 'text-muted-foreground'
                         )}
                       />
-                      <span>{item.label}</span>
+                      <span>{meta.label}</span>
                     </button>
                   </li>
                 )
