@@ -76,8 +76,14 @@ function groupByProject(entries: HistoryEntry[]): ProjectGroup[] {
       sessions.push({
         sessionId,
         entries: sessionEntries,
-        firstTimestamp: timestamps.length > 0 ? Math.min(...timestamps) : 0,
-        lastTimestamp: timestamps.length > 0 ? Math.max(...timestamps) : 0,
+        firstTimestamp:
+          timestamps.length > 0
+            ? timestamps.reduce((min, ts) => (ts < min ? ts : min), timestamps[0])
+            : 0,
+        lastTimestamp:
+          timestamps.length > 0
+            ? timestamps.reduce((max, ts) => (ts > max ? ts : max), timestamps[0])
+            : 0,
       })
     }
 
