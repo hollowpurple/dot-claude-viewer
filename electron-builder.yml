@@ -1,5 +1,5 @@
-appId: com.electron.dot-claude-viewer
-productName: dot-claude-viewer
+appId: com.electron.dot-viewer
+productName: dot-viewer
 directories:
   buildResources: build
 files:
