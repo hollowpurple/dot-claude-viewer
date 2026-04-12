@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
-import { ChevronRight, ChevronDown, Folder, File } from 'lucide-react'
+import { ChevronRight, ChevronDown, Folder, File, FolderOpen } from 'lucide-react'
 import { cn } from '../lib/utils'
+import { useResizable } from '../hooks/use-resizable'
 
 interface TreeNodeData {
   name: string
@@ -24,13 +25,18 @@ function TreeNode({ node, depth, selectedPath, onSelect }: TreeNodeProps): React
       <button
         onClick={() => onSelect(node.path)}
         className={cn(
-          'w-full text-left text-sm px-2 py-1 rounded-md flex items-center gap-1.5 truncate',
+          'w-full text-left text-[13px] px-2 py-1.5 rounded-md flex items-center gap-2 truncate transition-all duration-150',
           'hover:bg-accent hover:text-accent-foreground',
-          selectedPath === node.path && 'bg-accent text-accent-foreground'
+          selectedPath === node.path && 'bg-accent text-accent-foreground font-medium'
         )}
-        style={{ paddingLeft: `${depth * 12 + 8}px` }}
+        style={{ paddingLeft: `${depth * 14 + 8}px` }}
       >
-        <File className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        <File
+          className={cn(
+            'h-3.5 w-3.5 shrink-0 transition-colors',
+            selectedPath === node.path ? 'text-primary' : 'text-muted-foreground'
+          )}
+        />
         <span className="truncate">{node.name}</span>
       </button>
     )
@@ -40,15 +46,19 @@ function TreeNode({ node, depth, selectedPath, onSelect }: TreeNodeProps): React
     <div>
       <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full text-left text-sm px-2 py-1 rounded-md flex items-center gap-1.5 hover:bg-accent hover:text-accent-foreground"
-        style={{ paddingLeft: `${depth * 12 + 8}px` }}
+        className="w-full text-left text-[13px] px-2 py-1.5 rounded-md flex items-center gap-2 hover:bg-accent hover:text-accent-foreground transition-all duration-150"
+        style={{ paddingLeft: `${depth * 14 + 8}px` }}
       >
         {expanded ? (
           <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
         ) : (
           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
         )}
-        <Folder className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        {expanded ? (
+          <FolderOpen className="h-3.5 w-3.5 shrink-0 text-primary/70" />
+        ) : (
+          <Folder className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        )}
         <span className="truncate">{node.name}</span>
       </button>
       {expanded && node.children && (
@@ -98,6 +108,11 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
   const [selectedPath, setSelectedPath] = useState<string | null>(null)
   const [content, setContent] = useState<string>('')
   const [loading, setLoading] = useState(true)
+  const { width, handleMouseDown, isDragging } = useResizable({
+    defaultWidth: 260,
+    minWidth: 160,
+    maxWidth: 480,
+  })
 
   useEffect(() => {
     setLoading(true)
@@ -118,12 +133,28 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
     setContent(fileContent)
   }
 
-  if (loading) return <p className="text-muted-foreground p-4">Loading...</p>
-  if (tree.length === 0) return <p className="text-muted-foreground p-4">No files found.</p>
+  if (loading) {
+    return (
+      <div className="flex items-center gap-2 text-muted-foreground p-6">
+        <div className="h-4 w-4 rounded-full border-2 border-muted-foreground/30 border-t-primary animate-spin" />
+        <span className="text-sm">Loading tree...</span>
+      </div>
+    )
+  }
+
+  if (tree.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center h-full text-muted-foreground py-20">
+        <Folder className="h-10 w-10 mb-3 opacity-30" />
+        <p className="text-sm font-medium">No files found</p>
+        <p className="text-xs mt-1 opacity-60">This directory is empty</p>
+      </div>
+    )
+  }
 
   return (
     <div className="flex h-full min-h-0">
-      <div className="w-[240px] border-r border-border shrink-0 overflow-y-auto">
+      <div className="shrink-0 overflow-y-auto relative" style={{ width }}>
         <div className="p-2">
           {tree.map((node) => (
             <TreeNode
@@ -135,15 +166,25 @@ export function TreeView({ basePath, renderContent }: TreeViewProps): React.JSX.
             />
           ))}
         </div>
-      </div>
-      <div className="flex-1 overflow-y-auto">
-        <div className="p-4">
-          {selectedPath ? (
-            renderContent(content, selectedPath)
-          ) : (
-            <p className="text-muted-foreground">Select a file to view</p>
+        <div
+          onMouseDown={handleMouseDown}
+          className={cn(
+            'absolute top-0 right-0 w-[3px] h-full cursor-col-resize transition-colors duration-150 hover:bg-primary/30',
+            isDragging && 'bg-primary/40'
           )}
-        </div>
+        />
+      </div>
+      <div className="border-l border-border flex-1 overflow-y-auto">
+        {selectedPath ? (
+          <div key={selectedPath} className="p-5 animate-fade-in-up">
+            {renderContent(content, selectedPath)}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
+            <File className="h-8 w-8 mb-2 opacity-20" />
+            <p className="text-sm">Select a file to view</p>
+          </div>
+        )}
       </div>
     </div>
   )
