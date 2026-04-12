@@ -11,8 +11,8 @@ let highlighterPromise: Promise<Highlighter> | null = null
 function getHighlighter(): Promise<Highlighter> {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
-      themes: ['github-dark'],
-      langs: ['typescript', 'javascript', 'json', 'markdown', 'bash', 'html', 'css', 'yaml']
+      themes: ['vesper'],
+      langs: ['typescript', 'javascript', 'json', 'markdown', 'bash', 'html', 'css', 'yaml'],
     })
   }
   return highlighterPromise
@@ -29,7 +29,7 @@ export function CodeViewer({ content, language = 'text' }: CodeViewerProps): Rea
       const lang = loadedLangs.includes(language) ? language : 'text'
       const result = highlighter.codeToHtml(content, {
         lang,
-        theme: 'github-dark'
+        theme: 'vesper',
       })
       setHtml(result)
     })
@@ -40,7 +40,7 @@ export function CodeViewer({ content, language = 'text' }: CodeViewerProps): Rea
 
   if (!html) {
     return (
-      <pre className="text-sm font-mono p-4 bg-zinc-900 rounded overflow-auto">
+      <pre className="text-sm font-mono p-5 bg-card rounded-lg border border-border overflow-auto leading-relaxed">
         <code>{content}</code>
       </pre>
     )
@@ -48,7 +48,7 @@ export function CodeViewer({ content, language = 'text' }: CodeViewerProps): Rea
 
   return (
     <div
-      className="text-sm [&_pre]:p-4 [&_pre]:rounded [&_pre]:overflow-auto"
+      className="code-block text-sm [&_pre]:p-5 [&_pre]:rounded-lg [&_pre]:overflow-auto [&_pre]:leading-relaxed [&_pre]:border [&_pre]:border-border"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )

@@ -5,10 +5,15 @@ interface JsonViewerProps {
   data: unknown
 }
 
+const customDarkStyles = {
+  ...darkStyles,
+  container: 'json-viewer-container',
+}
+
 export function JsonViewer({ data }: JsonViewerProps): React.JSX.Element {
   return (
-    <div className="text-sm font-mono">
-      <JsonView data={data as object} style={darkStyles} />
+    <div className="text-sm font-mono [&_.json-viewer-container]:bg-transparent">
+      <JsonView data={data as object} style={customDarkStyles} />
     </div>
   )
 }
