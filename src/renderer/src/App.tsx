@@ -11,6 +11,9 @@ import { Skills } from './sections/Skills'
 import { Projects } from './sections/Projects'
 import { Plugins } from './sections/Plugins'
 import { History } from './sections/History'
+import { Agents } from './sections/Agents'
+import { ReviewRules } from './sections/ReviewRules'
+import { KnowledgeBase } from './sections/KnowledgeBase'
 
 function SectionContent(): React.JSX.Element {
   const { state } = useApp()
@@ -30,10 +33,16 @@ function SectionContent(): React.JSX.Element {
       return <Skills />
     case 'projects':
       return <Projects />
+    case 'agents':
+      return <Agents />
     case 'plugins':
       return <Plugins />
     case 'history':
       return <History />
+    case 'review-rules':
+      return <ReviewRules />
+    case 'knowledge-base':
+      return <KnowledgeBase />
     default:
       return <p className="text-muted-foreground p-6">Section: {state.activeSection}</p>
   }
